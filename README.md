@@ -21,9 +21,15 @@ If it is set to **Only Show on New Tab** or **Never Show**, the entire mod is di
 
 ## Installing
 
-Once published to the [Zen Mods Registry](https://www.zen-browser.app/mods), install it with one click.
+The official `zen-browser/theme-store` repository is currently archived, so this mod is not listed on the Zen Mods Registry yet.
 
-## Local Development
+### Via [Sine](https://github.com/CosmoCreeper/Sine) (Recommended)
+
+1. Install [Sine](https://github.com/CosmoCreeper/Sine/releases/latest) and restart Zen Browser.
+2. Open Zen's **Settings** → **Sine Mods**.
+3. Enter `not-right-now/zen-compact-bookmarks` and install it.
+
+## Install Locally
 
 ### Option A: As a Zen Mod
 
