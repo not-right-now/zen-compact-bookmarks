@@ -1,6 +1,8 @@
 # Compact Bookmarks
 
-[Watch demo video (448×154, 13s)](./compact-bookmark-showcase.mp4)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/not-right-now/zen-compact-bookmarks/main/compact-bookmark-showcase.gif" alt="Compact Bookmarks demo" width="448" />
+</p>
 
 A lightweight Zen Browser mod that keeps the bookmarks toolbar hidden until you need it, letting you reclaim vertical space without losing quick access. Hovering over the top bar, opening the New Tab Quick Search popup, or focusing the URL bar reveals your bookmarks smoothly, with customizable timings.
 
