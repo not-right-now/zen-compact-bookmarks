@@ -1,0 +1,123 @@
+@media (-moz-pref("browser.toolbars.bookmarks.visibility", "always")) {
+  :root:not([zen-single-toolbar="true"]):not([customizing]):not([inDOMFullscreen="true"]):not([popup-window]) {
+    --cb-bookmarks-height: var(--zen-size-30, 30px);
+    --cb-show-delay: var(--mod-compact-bookmarks-show-delay, 120ms);
+    --cb-hide-delay: var(--mod-compact-bookmarks-hide-delay, 200ms);
+    --cb-duration: var(--mod-compact-bookmarks-animation-duration, 200ms);
+    --cb-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    --cb-radius: calc(var(--zen-native-inner-radius) / var(--zen-squircle-value, 1));
+    &[zen-no-padding="true"] {
+      --cb-radius: 0px;
+    }
+
+    --zen-toolbar-height-with-bookmarks: var(--zen-toolbar-height) !important;
+
+    & #zen-appcontent-navbar-wrapper {
+      position: relative;
+      z-index: 10;
+    }
+
+    & #zen-appcontent-navbar-container {
+      position: relative;
+      height: var(--zen-toolbar-height) !important;
+      overflow: visible;
+    }
+
+    & #PersonalToolbar:not([collapsed]):not([customizing]) {
+      position: absolute !important;
+      top: 100%;
+      inset-inline: 0;
+      width: 100%;
+      height: var(--cb-bookmarks-height) !important;
+      min-height: var(--cb-bookmarks-height) !important;
+      margin: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--cb-duration) var(--cb-ease) var(--cb-hide-delay),
+        visibility 0s linear calc(var(--cb-hide-delay) + var(--cb-duration)) !important;
+    }
+
+    & #tabbrowser-tabpanels .browserSidebarContainer:is(.deck-selected, [zen-split="true"]) {
+      clip-path: inset(0px 0px 0px 0px round var(--cb-radius));
+      transition: clip-path var(--cb-duration) var(--cb-ease) var(--cb-hide-delay);
+    }
+
+    &:has(
+      #zen-appcontent-navbar-wrapper:is(:hover, [zen-has-hover], [has-popup-menu]),
+      #PersonalToolbar:not([collapsed]):not([customizing]):is(:hover, :focus-within, :has([open="true"]))
+    ) {
+      & #PersonalToolbar:not([collapsed]):not([customizing]) {
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity var(--cb-duration) var(--cb-ease) var(--cb-show-delay),
+          visibility 0s linear var(--cb-show-delay) !important;
+      }
+
+      & #tabbrowser-tabpanels .browserSidebarContainer:is(.deck-selected, [zen-split="true"]) {
+        clip-path: inset(var(--cb-bookmarks-height) 0px 0px 0px round var(--cb-radius));
+        transition: clip-path var(--cb-duration) var(--cb-ease) var(--cb-show-delay);
+      }
+    }
+
+    @media (-moz-pref("mod.compact-bookmarks.show-on-urlbar-focus")) {
+      &:has(#nav-bar:focus-within) {
+        & #PersonalToolbar:not([collapsed]):not([customizing]) {
+          opacity: 1;
+          visibility: visible;
+          transition:
+            opacity var(--cb-duration) var(--cb-ease) 0ms,
+            visibility 0s linear 0ms !important;
+        }
+
+        & #tabbrowser-tabpanels .browserSidebarContainer:is(.deck-selected, [zen-split="true"]) {
+          clip-path: inset(var(--cb-bookmarks-height) 0px 0px 0px round var(--cb-radius));
+          transition: clip-path var(--cb-duration) var(--cb-ease) 0ms;
+        }
+      }
+    }
+
+    @media (-moz-pref("mod.compact-bookmarks.show-on-newtab-popup")) {
+      &:has(#urlbar[zen-newtab="true"]) {
+        & #PersonalToolbar:not([collapsed]):not([customizing]) {
+          opacity: 1;
+          visibility: visible;
+          transition:
+            opacity var(--cb-duration) var(--cb-ease) 0ms,
+            visibility 0s linear 0ms !important;
+        }
+
+        & #tabbrowser-tabpanels .browserSidebarContainer:is(.deck-selected, [zen-split="true"]) {
+          clip-path: inset(var(--cb-bookmarks-height) 0px 0px 0px round var(--cb-radius));
+          transition: clip-path var(--cb-duration) var(--cb-ease) 0ms;
+        }
+      }
+    }
+
+    @media (-moz-pref("zen.view.compact.hide-toolbar")) {
+      &[zen-compact-mode="true"] {
+        --zen-toolbar-height-with-bookmarks: calc(var(--zen-toolbar-height) + var(--cb-bookmarks-height)) !important;
+
+        & #zen-appcontent-navbar-container {
+          height: auto !important;
+        }
+
+        & #PersonalToolbar:not([collapsed]):not([customizing]) {
+          position: static !important;
+          opacity: 1;
+          visibility: visible;
+        }
+
+        & #tabbrowser-tabpanels .browserSidebarContainer:is(.deck-selected, [zen-split="true"]) {
+          clip-path: none !important;
+        }
+      }
+    }
+  }
+}

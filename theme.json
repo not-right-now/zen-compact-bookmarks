@@ -1,0 +1,18 @@
+{
+  "id": "compact-bookmarks",
+  "name": "Compact Bookmarks",
+  "description": "Auto-hiding bookmarks bar revealed on top-bar hover, New Tab Quick Search, or URL focus.",
+  "homepage": "https://github.com/not-right-now/zen-compact-bookmarks",
+  "style": "https://raw.githubusercontent.com/not-right-now/zen-compact-bookmarks/main/chrome.css",
+  "readme": "https://raw.githubusercontent.com/not-right-now/zen-compact-bookmarks/main/README.md",
+  "image": "https://raw.githubusercontent.com/not-right-now/zen-compact-bookmarks/main/image.png",
+  "author": "not-right-now",
+  "preferences": "https://raw.githubusercontent.com/not-right-now/zen-compact-bookmarks/main/preferences.json",
+  "version": "1.0.0",
+  "tags": [
+    "bookmarks",
+    "toolbar",
+    "auto-hide",
+    "compact"
+  ]
+}

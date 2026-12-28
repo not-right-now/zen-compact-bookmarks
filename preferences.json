@@ -1,0 +1,35 @@
+[
+  {
+    "property": "mod.compact-bookmarks.show-on-newtab-popup",
+    "label": "Show bookmarks when opening the New Tab Quick Search popup",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.compact-bookmarks.show-on-urlbar-focus",
+    "label": "Show bookmarks when focusing the URL bar (e.g. Ctrl+L)",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.compact-bookmarks.show-delay",
+    "label": "Hover delay before showing",
+    "type": "string",
+    "defaultValue": "120ms",
+    "placeholder": "e.g. 120ms or 150ms"
+  },
+  {
+    "property": "mod.compact-bookmarks.hide-delay",
+    "label": "Delay before hiding",
+    "type": "string",
+    "defaultValue": "200ms",
+    "placeholder": "e.g. 200ms or 300ms"
+  },
+  {
+    "property": "mod.compact-bookmarks.animation-duration",
+    "label": "Animation duration",
+    "type": "string",
+    "defaultValue": "200ms",
+    "placeholder": "e.g. 180ms or 200ms"
+  }
+]
