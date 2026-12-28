@@ -1,5 +1,5 @@
 @media (-moz-pref("browser.toolbars.bookmarks.visibility", "always")) {
-  :root:not([zen-single-toolbar="true"]):not([customizing]):not([inDOMFullscreen="true"]):not([popup-window]) {
+  :root:not([zen-single-toolbar="true"]):not([customizing]):not([inDOMFullscreen="true"]):not([popup-window]):not([zen-little-window]):not([zen-little-window-urlbar-only]) {
     --cb-bookmarks-height: var(--zen-size-30, 30px);
     --cb-show-delay: var(--mod-compact-bookmarks-show-delay, 120ms);
     --cb-hide-delay: var(--mod-compact-bookmarks-hide-delay, 200ms);
